@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mahdi Store DZ</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:linear-gradient(135deg,#070b16,#1d2a4d);
+color:white;
+min-height:100vh;
+}
+
+header{
+background:#080b14;
+padding:20px;
+text-align:center;
+}
+
+header h1{
+margin:0;
+font-size:28px;
+}
+
+.container{
+width:92%;
+max-width:700px;
+margin:40px auto;
+}
+
+.card{
+background:#111827;
+border:1px solid #334155;
+border-radius:22px;
+padding:30px 22px;
+text-align:center;
+box-shadow:0 10px 30px rgba(0,0,0,.3);
+}
+
+.hidden{
+display:none!important;
+}
+
+.buttons{
+display:flex;
+gap:15px;
+justify-content:center;
+flex-wrap:wrap;
+margin-top:25px;
+}
+
+button{
+border:0;
+border-radius:14px;
+padding:16px 25px;
+font-size:18px;
+font-weight:bold;
+cursor:pointer;
+background:#2563eb;
+color:white;
+min-width:210px;
+}
+
+button:hover{
+opacity:.9;
+}
+
+.back{
+background:#475569;
+min-width:auto;
+font-size:15px;
+padding:10px 18px;
+}
+
+input,textarea{
+width:100%;
+padding:15px;
+margin:10px 0;
+border-radius:10px;
+border:1px solid #475569;
+background:#0f172a;
+color:white;
+font-size:16px;
+}
+
+textarea{
+height:160px;
+resize:none;
+}
+
+.send{
+width:100%;
+margin-top:15px;
+background:#16a34a;
+}
+
+#timer{
+font-size:48px;
+font-weight:bold;
+color:#facc15;
+margin:25px 0;
+}
+
+.info{
+line-height:1.8;
+color:#d1d5db;
+}
+
+.social{
+display:block;
+width:100%;
+margin:12px 0;
+padding:15px;
+border-radius:12px;
+text-decoration:none;
+color:white;
+font-weight:bold;
+}
+
+.whatsapp{background:#25d366}
+.instagram{background:#d62976}
+.facebook{background:#1877f2}
+
+footer{
+text-align:center;
+padding:25px;
+color:#94a3b8;
+}
+
+@media(max-width:600px){
+.buttons{flex-direction:column}
+button{width:100%}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🏪 Mahdi Store DZ</h1>
+</header>
+
+<div class="container">
+
+<section id="home" class="card">
+<h2>مرحباً بك في Mahdi Store DZ</h2>
+<p>اختر الخدمة التي تريدها</p>
+
+<div class="buttons">
+<button onclick="chooseService('شراء حساب')">
+🛒 شراء حساب
+</button>
+
+<button onclick="chooseService('إستبدال حساب')">
+🔄 إستبدال حساب
+</button>
+</div>
+</section>
+
+
+<section id="game" class="card hidden">
+
+<button class="back" onclick="goHome()">← رجوع</button>
+
+<h2>🎮 اختر اللعبة</h2>
+
+<div class="buttons">
+
+<button onclick="chooseGame('Call of Duty')">
+🎯 Call of Duty
+</button>
+
+<button onclick="chooseGame('PUBG Lite')">
+🎮 PUBG Lite
+</button>
+
+<button onclick="chooseGame('PUBG Mobile')">
+🎮 PUBG Mobile
+</button>
+
+<button onclick="chooseGame('Free Fire MAX')">
+🔥 Free Fire MAX
+</button>
+
+<button onclick="chooseGame('Free Fire')">
+🔥 Free Fire
+</button>
+
+<button onclick="chooseGame('Blood Strike')">
+💥 Blood Strike
+</button>
+
+<button onclick="chooseGame('Car Parking')">
+🚗 Car Parking
+</button>
+
+</div>
+</section>
+
+
+<section id="details" class="card hidden">
+
+<button class="back" onclick="goGame()">← رجوع</button>
+
+<h2 id="detailsTitle">معلومات الحساب</h2>
+
+<p id="serviceText"></p>
+<p id="gameText"></p>
+
+
+<!-- شراء حساب -->
+
+<div id="buyDetails" class="hidden">
+
+<h3>🛒 وصف الحساب المطلوب</h3>
+
+<textarea
+id="accountDescription"
+placeholder="اوصف الحساب الذي تريد شراءه...">
+</textarea>
+
+<button class="send" onclick="sendBuyOrder()">
+📩 إرسال طلب الشراء
+</button>
+
+</div>
+
+
+<!-- استبدال الألعاب العادية -->
+
+<div id="normalExchangeDetails">
+
+<input
+id="level"
+type="text"
+placeholder="مستوى الحساب">
+
+<input
+id="accountId"
+type="text"
+placeholder="ID الحساب">
+
+<input
+id="age"
+type="text"
+placeholder="عمر الحساب">
+
+<button class="send" onclick="sendExchangeOrder()">
+📩 إرسال الطلب
+</button>
+
+</div>
+
+
+<!-- Car Parking -->
+
+<div id="carParkingExchangeDetails" class="hidden">
+
+<h3>🚗 معلومات حساب Car Parking</h3>
+
+<input
+id="carGems"
+type="text"
+placeholder="💎 جواهر الحساب">
+
+<input
+id="carMoney"
+type="text"
+placeholder="💰 فلوس الحساب">
+
+<input
+id="carCount"
+type="text"
+placeholder="🚗 عدد السيارات الموجودة في الحساب">
+
+<button class="send" onclick="sendCarParkingOrder()">
+📩 إرسال الطلب
+</button>
+
+</div>
+
+</section>
+
+
+<section id="waiting" class="card hidden">
+
+<h2>⏳ طلبكم قيد المراجعة</h2>
+
+<div id="timer">05:00</div>
+
+<p class="info">
+تم إرسال طلبكم للمراجعة.<br>
+يرجى الانتظار حتى تتم الموافقة على الطلب.
+</p>
+
+</section>
+
+
+<section id="approved" class="card hidden">
+
+<h2>✅ تمت الموافقة على طلبكم</h2>
+
+<p class="info">
+تمت الموافقة على طلبكم.<br>
+يمكنك الآن التواصل معي عبر:
+</p>
+
+<a
+class="social whatsapp"
+href="https://wa.me/213772306825"
+target="_blank">
+📱 WhatsApp
+</a>
+
+<a
+class="social instagram"
+href="https://www.instagram.com/mahdistore_dz/"
+target="_blank">
+📸 Instagram
+</a>
+
+<a
+class="social facebook"
+href="https://www.facebook.com/profile.php?id=61593854180512"
+target="_blank">
+👍 Facebook
+</a>
+
+</section>
+
+</div>
+
+<footer>
+© 2026 Mahdi Store DZ
+</footer>
+
+
+<script>
+
+let service="";
+let game="";
+let timer;
+
+
+/* اختيار الخدمة */
+
+function chooseService(value){
+
+service=value;
+
+document.getElementById("home")
+.classList.add("hidden");
+
+document.getElementById("game")
+.classList.remove("hidden");
+
+}
+
+
+/* اختيار اللعبة */
+
+function chooseGame(value){
+
+game=value;
+
+document.getElementById("game")
+.classList.add("hidden");
+
+document.getElementById("details")
+.classList.remove("hidden");
+
+document.getElementById("serviceText")
+.innerHTML="الخدمة: <b>"+service+"</b>";
+
+document.getElementById("gameText")
+.innerHTML="اللعبة: <b>"+game+"</b>";
+
+
+if(service==="شراء حساب"){
+
+document.getElementById("detailsTitle")
+.textContent="اوصف الحساب الذي تريد شراءه";
+
+document.getElementById("buyDetails")
+.classList.remove("hidden");
+
+document.getElementById("normalExchangeDetails")
+.classList.add("hidden");
+
+document.getElementById("carParkingExchangeDetails")
+.classList.add("hidden");
+
+return;
+}
+
+
+if(service==="إستبدال حساب" && game==="Car Parking"){
+
+document.getElementById("detailsTitle")
+.textContent="معلومات حساب Car Parking";
+
+document.getElementById("buyDetails")
+.classList.add("hidden");
+
+document.getElementById("normalExchangeDetails")
+.classList.add("hidden");
+
+document.getElementById("carParkingExchangeDetails")
+.classList.remove("hidden");
+
+return;
+}
+
+
+document.getElementById("detailsTitle")
+.textContent="معلومات الحساب";
+
+document.getElementById("buyDetails")
+.classList.add("hidden");
+
+document.getElementById("normalExchangeDetails")
+.classList.remove("hidden");
+
+document.getElementById("carParkingExchangeDetails")
+.classList.add("hidden");
+
+}
+
+
+/* الرجوع للرئيسية */
+
+function goHome(){
+
+document.getElementById("game")
+.classList.add("hidden");
+
+document.getElementById("details")
+.classList.add("hidden");
+
+document.getElementById("home")
+.classList.remove("hidden");
+
+}
+
+
+/* الرجوع لاختيار اللعبة */
+
+function goGame(){
+
+document.getElementById("details")
+.classList.add("hidden");
+
+document.getElementById("game")
+.classList.remove("hidden");
+
+}
+
+
+/* إرسال طلب شراء */
+
+function sendBuyOrder(){
+
+let description=
+document.getElementById("accountDescription")
+.value.trim();
+
+if(description===""){
+
+alert("يرجى وصف الحساب الذي تريد شراءه.");
+
+return;
+
+}
+
+let message=
+"🛒 طلب شراء حساب - Mahdi Store DZ\n\n"+
+"اللعبة: "+game+"\n\n"+
+"وصف الحساب المطلوب:\n"+
+description;
+
+let whatsappURL=
+"https://wa.me/213772306825?text="+
+encodeURIComponent(message);
+
+window.open(whatsappURL,"_blank");
+
+document.getElementById("details")
+.classList.add("hidden");
+
+document.getElementById("waiting")
+.classList.remove("hidden");
+
+startTimer();
+
+}
+
+
+/* إرسال طلب استبدال الألعاب العادية */
+
+function sendExchangeOrder(){
+
+let level=
+document.getElementById("level")
+.value.trim();
+
+let accountId=
+document.getElementById("accountId")
+.value.trim();
+
+let age=
+document.getElementById("age")
+.value.trim();
+
+if(level===""||accountId===""||age===""){
+
+alert("يرجى ملء جميع المعلومات.");
+
+return;
+
+}
+
+let message=
+"🔄 طلب استبدال حساب - Mahdi Store DZ\n\n"+
+"اللعبة: "+game+"\n"+
+"مستوى الحساب: "+level+"\n"+
+"ID الحساب: "+accountId+"\n"+
+"عمر الحساب: "+age;
+
+let whatsappURL=
+"https://wa.me/213772306825?text="+
+encodeURIComponent(message);
+
+window.open(whatsappURL,"_blank");
+
+document.getElementById("details")
+.classList.add("hidden");
+
+document.getElementById("waiting")
+.classList.remove("hidden");
+
+startTimer();
+
+}
+
+
+/* إرسال طلب Car Parking */
+
+function sendCarParkingOrder(){
+
+let gems=
+document.getElementById("carGems")
+.value.trim();
+
+let money=
+document.getElementById("carMoney")
+.value.trim();
+
+let cars=
+document.getElementById("carCount")
+.value.trim();
+
+if(gems===""||money===""||cars===""){
+
+alert("يرجى ملء جميع معلومات حساب Car Parking.");
+
+return;
+
+}
+
+let message=
+"🚗 طلب استبدال حساب - Car Parking\n\n"+
+"اللعبة: Car Parking\n"+
+"💎 جواهر الحساب: "+gems+"\n"+
+"💰 فلوس الحساب: "+money+"\n"+
+"🚗 عدد السيارات: "+cars;
+
+let whatsappURL=
+"https://wa.me/213772306825?text="+
+encodeURIComponent(message);
+
+window.open(whatsappURL,"_blank");
+
+document.getElementById("details")
+.classList.add("hidden");
+
+document.getElementById("waiting")
+.classList.remove("hidden");
+
+startTimer();
+
+}
+
+
+/* العداد */
+
+function startTimer(){
+
+let seconds=300;
+
+clearInterval(timer);
+
+document.getElementById("timer")
+.textContent="05:00";
+
+timer=setInterval(function(){
+
+seconds--;
+
+let minutes=Math.floor(seconds/60);
+
+let remaining=seconds%60;
+
+document.getElementById("timer")
+.textContent=
+String(minutes).padStart(2,"0")+
+":"+
+String(remaining).padStart(2,"0");
+
+
+/* بعد مرور دقيقة تظهر الموافقة */
+
+if(seconds===240){
+
+clearInterval(timer);
+
+document.getElementById("waiting")
+.classList.add("hidden");
+
+document.getElementById("approved")
+.classList.remove("hidden");
+
+}
+
+},1000);
+
+}
+
+</script>
+
+</body>
+</html>
